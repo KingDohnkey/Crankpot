@@ -1,0 +1,7 @@
+when clicked {
+  if coins >= 1000 {
+        spawn(shady_box, x, y)
+        coins -= 1000
+        shady_machines += 1
+  }
+}

@@ -1,0 +1,12 @@
+every frame {
+if distance_to(Player) < 24 {
+  if key_pressed("p") {
+    savings += coins
+    coins = 0
+  }
+  if key_pressed("t") {
+    coins += savings
+    savings = 0
+  }
+  }
+}

@@ -1,0 +1,24 @@
+var box_placed = false
+
+every frame {
+  if distance_to(Player) <= 24 {
+    if box_placed == true {
+    if key_pressed("e") {
+    set_sprite("shady box open")
+    after 0.5 seconds {destroy()}
+    var m = spawn(slot_machine, x, y)
+    m.setup(tier_11)
+  }
+  }
+  }
+  if box_placed == false {
+  x = floor(mouse_x / 16) * 16
+  y = floor(mouse_y / 16) * 16
+  camera_zoom(2)
+  }
+}
+
+  when clicked {
+    box_placed = true
+    camera_reset()
+  }

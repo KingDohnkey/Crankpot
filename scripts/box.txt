@@ -1,0 +1,34 @@
+var box_placed = false
+
+every frame {
+  if distance_to(Player) <= 24 {
+    if box_placed == true {
+    if key_pressed("e") {
+    set_sprite("box open")
+    after 0.5 seconds {destroy()}
+    var pick = nothing
+    if boxes_opened == 0 {
+      pick = machines[3]
+    } else {
+      pick = choose(machines)
+    }
+    boxes_opened += 1
+    if pick.name != "dud" {
+    var m = spawn(slot_machine, x, y)
+    m.setup(pick)
+  } else {
+  dud_time = 1.5
+  camera_shake(2, 0.2)
+}
+  }
+  }
+  }
+  if box_placed == false {
+  x = floor(mouse_x / 16) * 16
+  y = floor(mouse_y / 16) * 16
+  }
+}
+
+  when clicked {
+    box_placed = true
+  }

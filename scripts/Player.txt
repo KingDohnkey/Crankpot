@@ -1,0 +1,26 @@
+var walk_speed = 80
+var tutorial = 15
+
+when created {
+  play_music("theme")
+}
+
+every frame {
+  var dx = key("right") - key("left")
+  var dy = key("down") - key("up")
+  if dx != 0 and dy != 0 {
+    dx *= 0.7071
+    dy *= 0.7071
+  }
+  vx = dx * walk_speed
+  vy = dy * walk_speed
+  if dx != 0 {
+    flip = dx < 0
+  }
+  move_and_collide()
+  if tutorial > 0 {
+  text("WASD move, E use, Click to place, M to open menu", 160, 130, {align: "center"})
+  text("Buy boxes from the teller, deposit in ATM using P, withdraw from ATM using T, DONT TALK TO SHADY GUY IN BOTTOM RIGHT!!", 160, 145, {align: "center", width: 300})
+  tutorial -= dt
+}
+}

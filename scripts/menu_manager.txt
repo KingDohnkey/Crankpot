@@ -1,0 +1,5 @@
+every frame {
+  if key("m") {
+    open_screen(Menu)
+  }
+}

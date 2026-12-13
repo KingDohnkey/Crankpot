@@ -1,0 +1,21 @@
+global machines = [
+{name: "dud", earnings: 0, delay: 0},
+{name: "dud", earnings: 0, delay: 0},
+{name: "dud", earnings: 0, delay: 0},
+{name: "lucky 7", earnings: 6, delay: 2, sprite: "lucky 7", bet: 2},
+{name: "lucky 7", earnings: 6, delay: 2, sprite: "lucky 7", bet: 2},
+{name: "lucky 7", earnings: 6, delay: 2, sprite: "lucky 7", bet: 2},
+{name: "lucky 7", earnings: 6, delay: 2, sprite: "lucky 7", bet: 2},
+{name: "flying pig", earnings: 10, delay: 2, sprite: "flying pig", bet: 4},
+{name: "flying pig", earnings: 10, delay: 2, sprite: "flying pig", bet: 4},
+{name: "flying pig", earnings: 10, delay: 2, sprite: "flying pig", bet: 4},
+{name: "flying pig", earnings: 10, delay: 2, sprite: "flying pig", bet: 4},
+{name: "buffalo bill", earnings: 15, delay: 2, sprite: "buffalo bill", bet: 6},
+{name: "buffalo bill", earnings: 15, delay: 2, sprite: "buffalo bill", bet: 6},
+{name: "buffalo bill", earnings: 15, delay: 2, sprite: "buffalo bill", bet: 6},
+{name: "race car", earnings: 28, delay: 2, sprite: "race car", bet: 10},
+{name: "race car", earnings: 28, delay: 2, sprite: "race car", bet: 10},
+{name: "crystal ball", earnings: 75, delay: 2, sprite: "crystal ball", bet: 25},
+]
+
+global tier_11 = {name: "tier 11", earnings: 1000, delay: 2, sprite: "tier 11", bet: 100}

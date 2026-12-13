@@ -1,0 +1,3 @@
+global shady_machines = [
+{name: "tier 11", earnings: 10000, delay: 2, sprite: "tier 11", bet: 100},
+]

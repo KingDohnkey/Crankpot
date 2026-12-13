@@ -1,0 +1,6 @@
+when clicked {
+  if coins >= 250 {
+    auto_spinner = true
+    coins -= 250
+  }
+}

@@ -1,0 +1,3 @@
+when clicked {
+  close_screen()
+}

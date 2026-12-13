@@ -1,0 +1,98 @@
+var earnings = 0
+var bet = 0
+var delay = 0
+var placed = false
+var timer = 0
+var spinning = false
+var result = ""
+var show_time = 0
+var kind = ""
+var hype = 0
+
+every frame {
+  if placed == false {
+    x = floor(mouse_x / 16) * 16
+    y = floor(mouse_y / 16) * 16
+  }
+  if placed == true {
+    if distance_to(Player) <= 24 {
+      if key_pressed("e") {
+        if coins >= bet and spinning == false {
+          play_sound("crank")
+        spinning = true
+        coins -= bet
+        timer = 0
+      }
+    }
+    }
+  }
+  if spinning == true {
+    animation_speed = 1
+      timer += dt
+    if timer >= delay {
+      if random(100) < 80 {
+      coins += earnings
+      result = "+" + str(earnings)
+      repeat min(earnings, 40) {
+      spawn(coin, x + 8, y)
+      camera_shake(2, 0.2)
+      burst("Sparkle")
+}
+    } else {
+      result = "-" + str(bet)
+      camera_shake(1, 0.1)
+      play_sound("laser")
+    }
+      spinning = false
+      show_time = 1
+          if auto_spinner == true {
+      if coins >= bet {
+        spinning = true
+        coins -= bet
+        timer = 0
+    } 
+      }
+    }
+  }
+  if spinning == false {
+    animation_speed = 0
+    frame = 0
+  }
+  if show_time > 0 {
+  text(result, x - camera_x + 2, y - camera_y - 8)
+  show_time -= dt
+}
+if placed == true and distance_to(Player) <= 24 {
+  text("Bet: " + str(bet), x - camera_x - 2, y - camera_y + 18, {color: "#ffd36e"})
+}
+}
+
+when clicked {
+  if placed == false {
+  placed = true
+  if name == "tier 11"{
+    camera_look_at(x + 8, y + 8)
+    camera_zoom(2)
+    flash()
+    burst("Sparkle")
+    burst("Explosion")
+    play_sound("explosion")
+    hype += 2
+    after 2 seconds { camera_reset() }
+}
+}
+}
+
+every frame {
+  if hype > 0 {
+    text("CRANKED TO 11!!!", 160, 80, {size: 3, align: "center", color: "#ffd36e"})
+    hype -= dt   
+  }
+}
+
+fn setup(pick) {
+  earnings = pick.earnings
+  delay = pick.delay
+  bet = pick.bet
+  set_sprite(pick.sprite)
+}

@@ -1,0 +1,17 @@
+global coins = 20
+global machine_count = 0
+global boxes_opened = 0
+global savings = 10
+global auto_spinner = false
+global dud_time = 0
+
+every frame {
+text("Coins: " +(str(coins)), 4, 4)
+text("Box Price: " +(str(box_price)), 225, 20)
+text("Boxes Opened: " +(str(boxes_opened)), 4, 22)
+text("Savings: " +(str(savings)), 4, 40)
+if dud_time > 0 {
+  text("DUD!", 160, 80, {size: 3, align: "center", color: "#f87171"})
+  dud_time -= dt
+}
+}

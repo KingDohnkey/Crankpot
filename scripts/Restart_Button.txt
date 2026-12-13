@@ -1,0 +1,8 @@
+when clicked {
+  close_screen()
+  restart_room()
+  coins = 20
+  savings = 10
+  boxes_opened = 0
+  box_price = 10
+}

@@ -1,0 +1,13 @@
+global box_price = 10
+
+every frame {
+  if distance_to(Player) <= 36 {
+    if key_pressed("e") {
+      if coins >= box_price {
+        spawn(box, x, y)
+        coins -= box_price
+        box_price = floor(box_price * 1.5)
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+global shady_machines = 0
+
+every frame {
+  if distance_to(Player) <= 24 {
+    if key_pressed("e") {
+      open_screen("Shady Room")
+      }
+    }
+  }

@@ -1,0 +1,21 @@
+var age = 0
+
+when created {
+  vx = random(-80, 80)
+  vy = random(-120, -40)
+  play_sound("coin-2")
+}
+
+every frame {
+  age += dt
+  if age < 0.4 {
+    x += vx * dt
+    y += vy * dt
+  } else {
+    x = lerp(x, Player.x, 0.15)
+    y = lerp(y, Player.y, 0.15)
+  }
+  if distance_to(Player) <= 6 {
+    destroy()
+  }
+}
